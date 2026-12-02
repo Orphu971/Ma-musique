@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ma musique</title>
+<meta name="theme-color" content="#f5f2ec">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+<div class="app">
+  <main id="main"></main>
+  <aside id="side" aria-label="En cours de lecture"></aside>
+  <footer>
+    <div class="now" id="now"></div>
+    <div class="ctr">
+      <button id="bShuf" aria-label="Aléatoire" title="Aléatoire">⤨</button>
+      <button id="bPrev" aria-label="Précédent">⏮</button>
+      <button id="bPlay" class="play" aria-label="Lecture">▶</button>
+      <button id="bNext" aria-label="Suivant">⏭</button>
+      <button id="bRep" aria-label="Répéter" title="Répéter">↻</button>
+    </div>
+    <div class="seek"><span id="tCur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position dans le morceau"><span id="tDur">0:00</span></div>
+  </footer>
+</div>
+<div class="modal" id="modal"><div class="box" id="box" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="full" id="full" role="dialog" aria-label="Pochette en grand"></div>
+<input type="file" id="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.opus,.flac,.wav" multiple hidden>
+<audio id="audio" preload="auto"></audio>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
